@@ -1,13 +1,13 @@
+
 package com.twg.springbootpractise.exception;
+
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -16,22 +16,41 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, String>> handleNotFound(
             EmployeeNotFoundException ex) {
 
-        Map<String, String> error = new HashMap<>();
-        error.put("message", ex.getMessage());
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(Map.of("message", ex.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handleValidation(
             MethodArgumentNotValidException ex) {
 
-        Map<String, String> error = new HashMap<>();
-        error.put(
-                "message",
-                ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage()
-        );
+        String message = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .findFirst()
+                .map(error -> error.getDefaultMessage())
+                .orElse("Validation failed");
 
-        return ResponseEntity.badRequest().body(error);
+        return ResponseEntity.badRequest()
+                .body(Map.of("message", message));
+    }
+
+    @ExceptionHandler(DepartmentHasEmployeesException.class)
+    public ResponseEntity<Map<String, String>> handleDepartmentException(
+            DepartmentHasEmployeesException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(DepartmentNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleDepartmentNotFound(
+            DepartmentNotFoundException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", ex.getMessage()));
     }
 }

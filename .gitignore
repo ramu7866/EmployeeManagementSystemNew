@@ -31,4 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
-/target/
+/target/.env
+*.log
+hs_err_pid*
+replay_pid*
+test-results.txt
+test-run.txt
+logs/
+.env

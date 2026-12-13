@@ -12,13 +12,20 @@ public class EmployeeResponseDTO {
             Long id,
             String name,
             String email,
-            double salary) {
+            double salary,
+            Long departmentId,
+            String departmentName) {
 
         this.id = id;
         this.name = name;
         this.email = email;
         this.salary = salary;
+        this.departmentId=departmentId;
+        this.departmentName=departmentName;
+        
     }
+    private Long departmentId;
+    private String departmentName;
 
     // Getters
     public Long getId() {
@@ -36,4 +43,20 @@ public class EmployeeResponseDTO {
     public double getSalary() {
         return salary;
     }
+
+	public Long getDepartmentId() {
+		return departmentId;
+	}
+
+	public void setDepartmentId(Long departmentId) {
+		this.departmentId = departmentId;
+	}
+
+	public String getDepartmentName() {
+		return departmentName;
+	}
+
+	public void setDepartmentName(String departmentName) {
+		this.departmentName = departmentName;
+	}
 }

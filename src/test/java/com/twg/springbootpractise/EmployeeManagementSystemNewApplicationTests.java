@@ -1,13 +1,11 @@
 package com.twg.springbootpractise;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class EmployeeManagementSystemNewApplicationTests {
+class EmployeeManagementSystemNewApplicationTest {
 
-	@Test
-	void contextLoads() {
-	}
-
+    @Test
+    void testMain() {
+        EmployeeManagementSystemNewApplication.main(new String[]{});
+    }
 }
