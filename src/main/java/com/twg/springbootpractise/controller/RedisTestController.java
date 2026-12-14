@@ -4,11 +4,14 @@ package com.twg.springbootpractise.controller;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 @RestController
 @RequestMapping("/redis")
+@SecurityRequirement(name = "bearerAuth")
 public class RedisTestController {
 
-    private final RedisTemplate<String,String> redisTemplate;
+    private final RedisTemplate<String, String> redisTemplate;
 
     public RedisTestController(RedisTemplate<String, String> redisTemplate) {
         this.redisTemplate = redisTemplate;
@@ -19,6 +22,6 @@ public class RedisTestController {
 
         redisTemplate.opsForValue().set("username", "Ramu");
 
-        return (String) redisTemplate.opsForValue().get("username");
+        return redisTemplate.opsForValue().get("username");
     }
 }
