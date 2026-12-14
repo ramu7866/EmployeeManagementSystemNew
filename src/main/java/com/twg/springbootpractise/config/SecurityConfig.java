@@ -130,21 +130,17 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
-            		.requestMatchers("/error").permitAll()
-                .requestMatchers("/public/**").permitAll()
-                .requestMatchers("/auth/**").permitAll()
-                .requestMatchers("/oauth2/**").permitAll()
-                .requestMatchers("/login/oauth2/**").permitAll()
-                .requestMatchers("/employees/**").authenticated()
-                .requestMatchers("/departments/**").authenticated()
-                .requestMatchers(
-                	    "/swagger-ui/**",
-                	    "/v3/api-docs/**",
-                	    "/swagger-ui.html"
-                	).permitAll()
-                .anyRequest().authenticated()
-            )
-
+            	    .requestMatchers("/swagger-ui/**", "/swagger-ui.html").permitAll()
+            	    .requestMatchers("/v3/api-docs/**").permitAll()
+            	    .requestMatchers("/error").permitAll()
+            	    .requestMatchers("/public/**").permitAll()
+            	    .requestMatchers("/auth/**").permitAll()
+            	    .requestMatchers("/oauth2/**").permitAll()
+            	    .requestMatchers("/login/oauth2/**").permitAll()
+            	    .requestMatchers("/employees/**").authenticated()
+            	    .requestMatchers("/departments/**").authenticated()
+            	    .anyRequest().authenticated()
+            	)
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class

@@ -39,3 +39,4 @@ test-results.txt
 test-run.txt
 logs/
 .env
+employee_db_backup.sql
